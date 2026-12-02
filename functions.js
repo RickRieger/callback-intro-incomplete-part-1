@@ -18,7 +18,8 @@ const first = function (array, n) {
   //   return array;
   // }
   
-  return n === undefined ? array[0] : array.slice(0,n);
+  // Math.max(0, n): a negative count gives an empty array (like last)
+  return n === undefined ? array[0] : array.slice(0, Math.max(0, n));
   
 };
 
@@ -53,7 +54,7 @@ const last = function (array, n) {
 const each = function (collection, callback) {
   // if (collection instanceof Array)
   if(Array.isArray(collection)){
-    for (i = 0; i < collection.length; i++){
+    for (let i = 0; i < collection.length; i++){
       callback(collection[i], i, collection)
     }
   }
